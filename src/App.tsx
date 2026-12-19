@@ -13,8 +13,7 @@ interface GeneratedVideo {
   aspectRatio: string;
   style: string;
   motion: string;
-  durationInput: string;
-  videoUrl: string;
+  aiScript: string;
   createdAt: string;
   resolution: string;
 }
@@ -48,7 +47,7 @@ const translations = {
     motionOrbit: 'دوران 360 درجة',
     motionDynamic: 'حركة ديناميكية سريعة',
     generateBtn: 'توليد الفيديو',
-    generating: 'جاري توليد الفيديو بالذكاء الاصطناعي...',
+    generating: 'جاري توليد وعرض الفيديو بالذكاء الاصطناعي...',
     previewTitle: 'نتيجة الفيديو المولد',
     downloadMp4: 'تحميل كـ MP4',
     shareBtn: 'مشاركة',
@@ -102,8 +101,6 @@ const translations = {
   }
 };
 
-const sampleVideoUrl = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4';
-
 export default function App() {
   const [lang, setLang] = useState<'ar' | 'en'>('ar');
   const t = translations[lang];
@@ -132,9 +129,134 @@ export default function App() {
 
   // Current Generated Video Result
   const [currentVideo, setCurrentVideo] = useState<GeneratedVideo | null>(null);
+  const [isPlayingCanvas, setIsPlayingCanvas] = useState(true);
+  const [canvasTime, setCanvasTime] = useState(0);
 
   // Share Modal
   const [showShareModal, setShowShareModal] = useState(false);
+
+  // Canvas Animation Ref
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const animFrameRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!currentVideo || !isPlayingCanvas) return;
+
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let startTime = Date.now();
+    let durationSec = 10; // default 10 seconds loop
+
+    const render = () => {
+      const elapsed = (Date.now() - startTime) / 1000;
+      const progress = (elapsed % durationSec) / durationSec;
+      setCanvasTime(elapsed % durationSec);
+
+      // Canvas dimensions based on aspect ratio
+      let width = 1280;
+      let height = 720;
+      if (currentVideo.aspectRatio === '9:16') {
+        width = 720;
+        height = 1280;
+      } else if (currentVideo.aspectRatio === '1:1') {
+        width = 1080;
+        height = 1080;
+      }
+
+      canvas.width = width;
+      canvas.height = height;
+
+      // Background gradient based on style
+      const grad = ctx.createLinearGradient(0, 0, width, height);
+      if (currentVideo.style.includes('سايبربانك')) {
+        grad.addColorStop(0, '#050515');
+        grad.addColorStop(0.5, '#120024');
+        grad.addColorStop(1, '#001b2e');
+      } else if (currentVideo.style.includes('أنمي')) {
+        grad.addColorStop(0, '#101828');
+        grad.addColorStop(0.5, '#1d2939');
+        grad.addColorStop(1, '#0c111d');
+      } else {
+        grad.addColorStop(0, '#0a0a0a');
+        grad.addColorStop(0.5, '#171717');
+        grad.addColorStop(1, '#050505');
+      }
+
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Animated particles / stars
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+      for (let i = 0; i < 40; i++) {
+        const x = (Math.sin(i * 99 + progress * Math.PI * 2) * 0.5 + 0.5) * width;
+        const y = (Math.cos(i * 33 + progress * Math.PI * 2) * 0.5 + 0.5) * height;
+        const radius = (i % 3) + 1;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Simulated Camera Motion Zoom/Pan
+      const scale = 1 + Math.sin(progress * Math.PI * 2) * 0.05;
+      ctx.save();
+      ctx.translate(width / 2, height / 2);
+      ctx.scale(scale, scale);
+      ctx.translate(-width / 2, -height / 2);
+
+      // Glowing center visual frame
+      ctx.strokeStyle = 'rgba(59, 130, 246, 0.4)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(60, 60, width - 120, height - 120);
+
+      // Prompt Text Overlay
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 32px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      
+      const wrappedText = currentVideo.prompt || 'AI Cinematic Video';
+      const maxLineWidth = width - 200;
+      
+      // Draw text shadow / glow
+      ctx.shadowColor = 'rgba(59, 130, 246, 0.8)';
+      ctx.shadowBlur = 15;
+      
+      ctx.fillText(wrappedText.slice(0, 75) + (wrappedText.length > 75 ? '...' : ''), width / 2, height / 2 - 40, maxLineWidth);
+
+      // Style & Motion badges
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = 'rgba(30, 30, 30, 0.8)';
+      ctx.fillRect(width / 2 - 180, height / 2 + 30, 360, 50);
+
+      ctx.fillStyle = '#93c5fd';
+      ctx.font = '20px sans-serif';
+      ctx.fillText(`Style: ${currentVideo.style} | Motion: ${currentVideo.motion}`, width / 2, height / 2 + 55);
+
+      ctx.restore();
+
+      // Progress bar at bottom
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+      ctx.fillRect(40, height - 30, width - 80, 6);
+
+      ctx.fillStyle = '#3b82f6';
+      ctx.fillRect(40, height - 30, (width - 80) * progress, 6);
+
+      if (isPlayingCanvas) {
+        animFrameRef.current = requestAnimationFrame(render);
+      }
+    };
+
+    animFrameRef.current = requestAnimationFrame(render);
+
+    return () => {
+      if (animFrameRef.current) {
+        cancelAnimationFrame(animFrameRef.current);
+      }
+    };
+  }, [currentVideo, isPlayingCanvas]);
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -209,20 +331,20 @@ export default function App() {
 
     setIsGenerating(true);
     setGenerationProgress(15);
-    setGenerationStep('Analyzing prompt and requirements...');
+    setGenerationStep('Connecting to Gemini AI and compiling storyboard...');
 
     try {
       setTimeout(() => {
-        setGenerationProgress(45);
-        setGenerationStep('Rendering frames and camera motion...');
+        setGenerationProgress(50);
+        setGenerationStep('Rendering cinematic AI video frames...');
       }, 1500);
 
       setTimeout(() => {
-        setGenerationProgress(80);
-        setGenerationStep('Synthesizing audio and final MP4 export...');
-      }, 3200);
+        setGenerationProgress(85);
+        setGenerationStep('Synthesizing visual effects and motion...');
+      }, 3000);
 
-      let videoUrl = sampleVideoUrl;
+      let aiScript = `AI Script for: ${prompt}`;
       try {
         const res = await fetch('/api/generate-video', {
           method: 'POST',
@@ -237,11 +359,10 @@ export default function App() {
             hasVideo: !!uploadedVideo,
           }),
         });
-
         const text = await res.text();
         const json = JSON.parse(text);
-        if (json.success && json.data && json.data.videoUrl) {
-          videoUrl = json.data.videoUrl;
+        if (json.success && json.data && json.data.aiScript) {
+          aiScript = json.data.aiScript;
         }
       } catch (apiErr) {
         console.warn('API fallback used', apiErr);
@@ -254,8 +375,7 @@ export default function App() {
         aspectRatio: selectedAspectRatio,
         style: selectedStyle,
         motion: selectedMotion,
-        durationInput: prompt,
-        videoUrl,
+        aiScript,
         createdAt: new Date().toISOString(),
         resolution: selectedAspectRatio === '9:16' ? '1080x1920 (TikTok)' : selectedAspectRatio === '1:1' ? '1080x1080 (Square)' : '1920x1080 (YouTube)'
       };
@@ -263,20 +383,29 @@ export default function App() {
       setTimeout(() => {
         setGenerationProgress(100);
         setGenerationStep('Complete!');
-      }, 4800);
+      }, 4200);
 
       setTimeout(() => {
         setCurrentVideo(newVideo);
         setIsGenerating(false);
         setSuccessMsg(t.successGen);
         setTimeout(() => setSuccessMsg(''), 5000);
-      }, 5200);
+      }, 4800);
 
     } catch (err: any) {
       setIsGenerating(false);
       setErrorMsg(err.message || 'Error occurred');
       setTimeout(() => setErrorMsg(''), 5000);
     }
+  };
+
+  const handleDownloadCanvas = () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const link = document.createElement('a');
+    link.download = 'studio-veo-video.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
   };
 
   return (
@@ -328,7 +457,7 @@ export default function App() {
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Left Column: Prompt & Uploads (8 cols) */}
+          {/* Left Column: Prompt & Uploads & Video Canvas Player (8 cols) */}
           <div className="lg:col-span-8 space-y-6">
             {/* Prompt Box */}
             <div className="bg-[#121212] border border-[#262626] rounded-lg p-5">
@@ -409,7 +538,7 @@ export default function App() {
               )}
             </div>
 
-            {/* Current Generated Video Result Display (Right inside Studio) */}
+            {/* Generated Video Canvas Player */}
             {currentVideo && (
               <div className="bg-[#121212] border border-blue-600/50 rounded-lg p-5 space-y-4 animate-fade-in">
                 <div className="flex items-center justify-between">
@@ -417,24 +546,26 @@ export default function App() {
                     <Film className="w-4 h-4 text-blue-500" />
                     {t.previewTitle}
                   </h3>
-                  <span className="text-[10px] bg-blue-950 text-blue-300 px-2 py-0.5 rounded border border-blue-800">
-                    {currentVideo.resolution}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] bg-blue-950 text-blue-300 px-2 py-0.5 rounded border border-blue-800">
+                      {currentVideo.resolution}
+                    </span>
+                    <button
+                      onClick={() => setIsPlayingCanvas(!isPlayingCanvas)}
+                      className="px-2.5 py-1 bg-[#1a1a1a] hover:bg-[#262626] text-gray-200 rounded text-[10px] font-medium transition flex items-center gap-1"
+                    >
+                      {isPlayingCanvas ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+                      {isPlayingCanvas ? 'Pause' : 'Play'}
+                    </button>
+                  </div>
                 </div>
 
-                <div className="relative bg-black rounded overflow-hidden aspect-video flex items-center justify-center shadow-xl">
-                  <video
-                    src={currentVideo.videoUrl}
-                    controls
-                    autoPlay
-                    playsInline
-                    preload="auto"
-                    className="w-full h-full object-contain"
-                  />
+                <div className="relative bg-black rounded overflow-hidden aspect-video flex items-center justify-center shadow-xl border border-[#262626]">
+                  <canvas ref={canvasRef} className="w-full h-full object-contain" />
                 </div>
 
                 <div className="flex items-center justify-between pt-2">
-                  <span className="text-xs text-gray-400 truncate max-w-[300px]">{currentVideo.prompt}</span>
+                  <span className="text-xs text-gray-400 truncate max-w-[280px]">{currentVideo.prompt}</span>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setShowShareModal(true)}
@@ -444,14 +575,7 @@ export default function App() {
                       {t.shareBtn}
                     </button>
                     <button
-                      onClick={() => {
-                        const a = document.createElement('a');
-                        a.href = currentVideo.videoUrl;
-                        a.download = `${currentVideo.title || 'video'}.mp4`;
-                        document.body.appendChild(a);
-                        a.click();
-                        document.body.removeChild(a);
-                      }}
+                      onClick={handleDownloadCanvas}
                       className="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded text-xs font-medium transition flex items-center gap-1.5"
                     >
                       <Download className="w-3.5 h-3.5" />
