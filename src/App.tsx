@@ -121,11 +121,11 @@ const translations = {
 };
 
 const videoPresets = [
-  'https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-screens-and-code-31940-large.mp4',
-  'https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-city-traffic-at-night-41228-large.mp4',
-  'https://assets.mixkit.co/videos/preview/mixkit-futuristic-city-with-flying-vehicles-41566-large.mp4',
-  'https://assets.mixkit.co/videos/preview/mixkit-cosmic-nebula-and-stars-rotating-in-space-42861-large.mp4',
-  'https://assets.mixkit.co/videos/preview/mixkit-waves-in-the-water-1164-large.mp4'
+  'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+  'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+  'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+  'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+  'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackSeeTheWorld.mp4'
 ];
 
 export default function App() {
@@ -236,7 +236,6 @@ export default function App() {
         setTimeout(() => setSuccessMsg(''), 4000);
       }
     } catch (err) {
-      // Client-side fallback for prompt enhancement
       const enhancedFallback = `${prompt} - [Cinematic 4K, Studio Lighting, Photorealistic details, Smooth camera motion]`;
       setPrompt(enhancedFallback);
       setSuccessMsg(t.successEnhance);
@@ -293,7 +292,6 @@ export default function App() {
           };
         }
       } catch (apiErr) {
-        // Fallback for Vercel static hosting when backend serverless route is missing
         console.warn('API route fallback triggered:', apiErr);
       }
 
@@ -649,7 +647,9 @@ export default function App() {
                         className="w-full h-full object-cover"
                         muted
                         loop
-                        onMouseEnter={(e) => e.currentTarget.play()}
+                        playsInline
+                        preload="auto"
+                        onMouseEnter={(e) => e.currentTarget.play().catch(() => {})}
                         onMouseLeave={(e) => {
                           e.currentTarget.pause();
                           e.currentTarget.currentTime = 0;
@@ -731,6 +731,8 @@ export default function App() {
                   src={previewVideo.videoUrl}
                   controls
                   autoPlay
+                  playsInline
+                  preload="auto"
                   className="w-full h-full object-contain"
                 />
               </div>
