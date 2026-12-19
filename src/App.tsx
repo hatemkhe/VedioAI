@@ -3,7 +3,7 @@ import {
   Video, Upload, Mic, Image as ImageIcon, Film, 
   Download, Share2, Play, Pause, Trash2, Clock, Settings, 
   Layers, CheckCircle2, Copy, RefreshCw, Smartphone, 
-  Square, Tv, Wand2, Volume2, X, AlertCircle, HelpCircle, Eye, Plus, Globe, Languages
+  Square, Tv, Wand2, Volume2, X, AlertCircle, HelpCircle, Eye, Plus, Globe, Languages, Clapperboard, Sparkles
 } from 'lucide-react';
 
 interface GeneratedVideo {
@@ -21,82 +21,80 @@ interface GeneratedVideo {
 const translations = {
   ar: {
     brandName: 'Studio Veo',
-    studioTitle: 'استوديو توليد الفيديوهات',
-    promptLabel: 'وصف الفيديو ومتطلبات المدة الزمنية',
-    promptPlaceholder: 'اكتب وصف الفيديو هنا، وتناول التفاصيل والمدة الزمنية المطلوبة (مثال: فيديو مدته 10 ثوانٍ لسيارة تسير ليلاً...)',
-    enhanceBtn: 'تحسين الوصف بالذكاء الاصطناعي',
-    filesLabel: 'الملفات المدعومة للدمج',
-    imageUpload: 'رفع صورة مرجعية',
-    audioUpload: 'رفع ملف صوتي',
-    videoUpload: 'رفع فيديو MP4',
-    clearFiles: 'حذف جميع الملفات المرفقة',
-    settingsTitle: 'إعدادات الإخراج',
-    aspectRatioLabel: 'أبعاد الفيديو',
+    studioTitle: 'استوديو الإخراج السينمائي بالذكاء الاصطناعي',
+    promptLabel: 'وصف المشهد السينمائي',
+    promptPlaceholder: 'اكتب وصف الفيديو هنا بالتفصيل (مثال: طائرة تجوب سماء دبي ليلاً، أضواء نيون، لقطة سينمائية بطيئة 4K...)',
+    enhanceBtn: 'تحسين السكريبت بواسطة Gemini AI',
+    filesLabel: 'الملفات المرجعية',
+    imageUpload: 'رفع صورة',
+    audioUpload: 'رفع صوت',
+    videoUpload: 'رفع فيديو',
+    clearFiles: 'حذف الملفات',
+    settingsTitle: 'إعدادات الإخراج السينمائي',
+    aspectRatioLabel: 'أبعاد الإطار',
     youtubeOption: 'يوتيوب (16:9)',
     tiktokOption: 'تيك توك (9:16)',
     squareOption: 'مربع (1:1)',
-    styleLabel: 'النمط البصري',
-    styleRealistic: 'سينمائي واقعي',
-    stylePixar: 'رسوم متحركة ثلاثية الأبعاد',
-    styleCyberpunk: 'سايبربانك وتكنولوجي',
-    styleAnime: 'أنمي ياباني',
-    styleDoc: 'وثائقي',
-    motionLabel: 'حركة الكاميرا',
-    motionSmooth: 'حركة كاميرا سلسة',
-    motionZoom: 'تقريب درامي',
-    motionOrbit: 'دوران 360 درجة',
-    motionDynamic: 'حركة ديناميكية سريعة',
-    generateBtn: 'توليد الفيديو',
-    generating: 'جاري توليد وعرض الفيديو بالذكاء الاصطناعي...',
-    previewTitle: 'نتيجة الفيديو المولد',
-    downloadMp4: 'تحميل كـ MP4',
+    styleLabel: 'النمط البصري والإضاءة',
+    styleRealistic: 'سينمائي واقعي (Cinematic)',
+    stylePixar: 'رسوم متحركة 3D',
+    styleCyberpunk: 'سايبربانك ونيون (Cyberpunk)',
+    styleAnime: 'أنمي ياباني فاخر',
+    styleDoc: 'وثائقي استقصائي',
+    motionLabel: 'حركة العدسة والكاميرا',
+    motionSmooth: 'حركة بانورامية سلسة',
+    motionZoom: 'تقريب درامي بطيء (Zoom In)',
+    motionOrbit: 'دوران سينمائي 360 درجة',
+    motionDynamic: 'حركة أكشن سريعة',
+    generateBtn: 'إنتاج المشهد السينمائي',
+    generating: 'جاري تحليل السكريبت وتوليد المشاهد عبر Gemini AI...',
+    previewTitle: 'شاشة العرض والمشاهد المولدة (Storyboard)',
+    downloadMp4: 'تحميل اللقطات (PNG/MP4)',
     shareBtn: 'مشاركة',
-    shareModalTitle: 'مشاركة الفيديو',
+    shareModalTitle: 'مشاركة العمل',
     copyLink: 'نسخ الرابط',
-    close: 'إغلاق',
-    successEnhance: 'تم تحسين الوصف بنجاح',
-    successGen: 'تم توليد الفيديو بنجاح',
-    errorGen: 'يرجى تقديم وصف أو ملف واحد على الأقل',
+    successEnhance: 'تم تحسين السكريبت بنجاح',
+    successGen: 'تم توليد المشاهد والسيناريو بنجاح',
+    errorGen: 'يرجى كتابة وصف المشهد أولاً',
     resolution: 'الدقة'
   },
   en: {
     brandName: 'Studio Veo',
-    studioTitle: 'AI Video Generation Studio',
-    promptLabel: 'Video Prompt & Duration Requirements',
-    promptPlaceholder: 'Type your video description and specify duration details here (e.g., A 10-second video of a car driving at night...)',
-    enhanceBtn: 'Enhance Prompt with AI',
-    filesLabel: 'Attached Media Inputs',
-    imageUpload: 'Upload Reference Image',
-    audioUpload: 'Upload Audio File',
-    videoUpload: 'Upload MP4 Video',
-    clearFiles: 'Clear all attached files',
-    settingsTitle: 'Output Settings',
+    studioTitle: 'AI Cinematic Direction Studio',
+    promptLabel: 'Cinematic Scene Description',
+    promptPlaceholder: 'Describe your scene in detail (e.g., A drone flying over Tokyo at night, neon lights, 4K slow motion...)',
+    enhanceBtn: 'Enhance Script with Gemini AI',
+    filesLabel: 'Reference Media',
+    imageUpload: 'Upload Image',
+    audioUpload: 'Upload Audio',
+    videoUpload: 'Upload Video',
+    clearFiles: 'Clear Files',
+    settingsTitle: 'Cinematic Output Settings',
     aspectRatioLabel: 'Aspect Ratio',
     youtubeOption: 'YouTube (16:9)',
     tiktokOption: 'TikTok (9:16)',
     squareOption: 'Square (1:1)',
-    styleLabel: 'Visual Style',
+    styleLabel: 'Visual Style & Lighting',
     styleRealistic: 'Cinematic Realistic',
     stylePixar: '3D Animation',
-    styleCyberpunk: 'Cyberpunk',
+    styleCyberpunk: 'Cyberpunk & Neon',
     styleAnime: 'Japanese Anime',
     styleDoc: 'Documentary',
-    motionLabel: 'Camera Motion',
+    motionLabel: 'Camera & Lens Motion',
     motionSmooth: 'Smooth Pan',
-    motionZoom: 'Dramatic Zoom',
-    motionOrbit: '360 Orbit',
+    motionZoom: 'Dramatic Zoom In',
+    motionOrbit: '360 Cinematic Orbit',
     motionDynamic: 'Dynamic Action',
-    generateBtn: 'Generate Video',
-    generating: 'Generating AI Video...',
-    previewTitle: 'Generated Video Result',
-    downloadMp4: 'Download MP4',
+    generateBtn: 'Produce Cinematic Scene',
+    generating: 'Analyzing script & generating scenes via Gemini AI...',
+    previewTitle: 'Storyboard & Scene Preview Player',
+    downloadMp4: 'Download Shots (PNG/MP4)',
     shareBtn: 'Share',
-    shareModalTitle: 'Share Video Link',
+    shareModalTitle: 'Share Work',
     copyLink: 'Copy Link',
-    close: 'Close',
-    successEnhance: 'Prompt enhanced successfully',
-    successGen: 'Video generated successfully',
-    errorGen: 'Please provide a prompt or at least one file',
+    successEnhance: 'Script enhanced successfully',
+    successGen: 'Scenes generated successfully',
+    errorGen: 'Please enter a scene description first',
     resolution: 'Resolution'
   }
 };
@@ -109,7 +107,7 @@ export default function App() {
   const [prompt, setPrompt] = useState('');
   const [selectedStyle, setSelectedStyle] = useState('سينمائي واقعي');
   const [selectedAspectRatio, setSelectedAspectRatio] = useState('16:9');
-  const [selectedMotion, setSelectedMotion] = useState('حركة كاميرا سلسة');
+  const [selectedMotion, setSelectedMotion] = useState('حركة بانورامية سلسة');
 
   // Media Inputs
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
@@ -127,10 +125,10 @@ export default function App() {
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
 
-  // Current Generated Video Result
+  // Current Generated Video & Storyboard Result
   const [currentVideo, setCurrentVideo] = useState<GeneratedVideo | null>(null);
   const [isPlayingCanvas, setIsPlayingCanvas] = useState(true);
-  const [canvasTime, setCanvasTime] = useState(0);
+  const [currentSceneIndex, setCurrentSceneIndex] = useState(0);
 
   // Share Modal
   const [showShareModal, setShowShareModal] = useState(false);
@@ -138,6 +136,13 @@ export default function App() {
   // Canvas Animation Ref
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animFrameRef = useRef<number | null>(null);
+
+  // Scene breakdown extracted from prompt or AI script
+  const scenes = [
+    { title: lang === 'ar' ? 'المشهد الأول: التأسيس والإضاءة' : 'Scene 1: Establishment & Lighting', desc: prompt ? `${prompt} - اللقطة الافتتاحية الواسعة` : 'Wide establishing shot with dramatic lighting' },
+    { title: lang === 'ar' ? 'المشهد الثاني: الحركة والذروة' : 'Scene 2: Action & Climax', desc: prompt ? `${prompt} - زاوية كاميرا قريبة وتفاصيل دقيقة` : 'Close-up dynamic camera movement and details' },
+    { title: lang === 'ar' ? 'المشهد الثالث: الخاتمة السينمائية' : 'Scene 3: Cinematic Resolution', desc: prompt ? `${prompt} - اللقطة الختامية الساحرة` : 'Magical closing sequence with fading atmosphere' }
+  ];
 
   useEffect(() => {
     if (!currentVideo || !isPlayingCanvas) return;
@@ -148,14 +153,16 @@ export default function App() {
     if (!ctx) return;
 
     let startTime = Date.now();
-    let durationSec = 10; // default 10 seconds loop
+    let durationSec = 12; // 4 seconds per scene
 
     const render = () => {
       const elapsed = (Date.now() - startTime) / 1000;
       const progress = (elapsed % durationSec) / durationSec;
-      setCanvasTime(elapsed % durationSec);
+      
+      // Determine current scene index (0, 1, or 2)
+      const activeScene = Math.floor((elapsed % durationSec) / (durationSec / 3));
+      setCurrentSceneIndex(Math.min(activeScene, 2));
 
-      // Canvas dimensions based on aspect ratio
       let width = 1280;
       let height = 720;
       if (currentVideo.aspectRatio === '9:16') {
@@ -169,80 +176,93 @@ export default function App() {
       canvas.width = width;
       canvas.height = height;
 
-      // Background gradient based on style
+      // Dynamic color palette based on style
       const grad = ctx.createLinearGradient(0, 0, width, height);
       if (currentVideo.style.includes('سايبربانك')) {
-        grad.addColorStop(0, '#050515');
-        grad.addColorStop(0.5, '#120024');
-        grad.addColorStop(1, '#001b2e');
+        grad.addColorStop(0, '#02000a');
+        grad.addColorStop(0.5, '#1a0536');
+        grad.addColorStop(1, '#001a33');
       } else if (currentVideo.style.includes('أنمي')) {
-        grad.addColorStop(0, '#101828');
-        grad.addColorStop(0.5, '#1d2939');
-        grad.addColorStop(1, '#0c111d');
+        grad.addColorStop(0, '#0f172a');
+        grad.addColorStop(0.5, '#1e293b');
+        grad.addColorStop(1, '#090d16');
       } else {
-        grad.addColorStop(0, '#0a0a0a');
-        grad.addColorStop(0.5, '#171717');
-        grad.addColorStop(1, '#050505');
+        grad.addColorStop(0, '#050505');
+        grad.addColorStop(0.5, '#111827');
+        grad.addColorStop(1, '#030712');
       }
 
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, width, height);
 
-      // Animated particles / stars
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
-      for (let i = 0; i < 40; i++) {
-        const x = (Math.sin(i * 99 + progress * Math.PI * 2) * 0.5 + 0.5) * width;
-        const y = (Math.cos(i * 33 + progress * Math.PI * 2) * 0.5 + 0.5) * height;
-        const radius = (i % 3) + 1;
-        ctx.beginPath();
-        ctx.arc(x, y, radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      // Cinematic lighting ray / glow
+      const rayX = width * (0.3 + Math.sin(progress * Math.PI * 2) * 0.2);
+      const rayGrad = ctx.createRadialGradient(rayX, 0, 10, rayX, 0, width * 0.8);
+      rayGrad.addColorStop(0, 'rgba(59, 130, 246, 0.25)');
+      rayGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = rayGrad;
+      ctx.fillRect(0, 0, width, height);
 
-      // Simulated Camera Motion Zoom/Pan
-      const scale = 1 + Math.sin(progress * Math.PI * 2) * 0.05;
+      // Camera motion simulation (Zoom in/out & Pan)
+      const zoom = 1 + Math.sin(progress * Math.PI * 2) * 0.04;
       ctx.save();
       ctx.translate(width / 2, height / 2);
-      ctx.scale(scale, scale);
+      ctx.scale(zoom, zoom);
       ctx.translate(-width / 2, -height / 2);
 
-      // Glowing center visual frame
-      ctx.strokeStyle = 'rgba(59, 130, 246, 0.4)';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(60, 60, width - 120, height - 120);
+      // Scene title badge
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      ctx.strokeStyle = '#3b82f6';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(80, 80, 320, 50, 8);
+      ctx.fill();
+      ctx.stroke();
 
-      // Prompt Text Overlay
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 32px sans-serif';
+      ctx.fillStyle = '#60a5fa';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(scenes[activeScene % scenes.length].title, 105, 105);
+
+      // Main Scene Script text
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 28px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       
-      const wrappedText = currentVideo.prompt || 'AI Cinematic Video';
-      const maxLineWidth = width - 200;
+      const text = scenes[activeScene % scenes.length].desc;
+      const maxLine = width - 240;
       
-      // Draw text shadow / glow
-      ctx.shadowColor = 'rgba(59, 130, 246, 0.8)';
-      ctx.shadowBlur = 15;
-      
-      ctx.fillText(wrappedText.slice(0, 75) + (wrappedText.length > 75 ? '...' : ''), width / 2, height / 2 - 40, maxLineWidth);
+      ctx.shadowColor = 'rgba(59, 130, 246, 0.6)';
+      ctx.shadowBlur = 12;
+      ctx.fillText(text, width / 2, height / 2, maxLine);
 
-      // Style & Motion badges
       ctx.shadowBlur = 0;
-      ctx.fillStyle = 'rgba(30, 30, 30, 0.8)';
-      ctx.fillRect(width / 2 - 180, height / 2 + 30, 360, 50);
-
-      ctx.fillStyle = '#93c5fd';
-      ctx.font = '20px sans-serif';
-      ctx.fillText(`Style: ${currentVideo.style} | Motion: ${currentVideo.motion}`, width / 2, height / 2 + 55);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '16px sans-serif';
+      ctx.fillText(`Style: ${currentVideo.style} | Motion: ${currentVideo.motion}`, width / 2, height / 2 + 70);
 
       ctx.restore();
 
-      // Progress bar at bottom
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
-      ctx.fillRect(40, height - 30, width - 80, 6);
+      // Multi-segment Timeline Progress Bar
+      const totalBarWidth = width - 160;
+      const segWidth = totalBarWidth / 3;
+      
+      for (let i = 0; i < 3; i++) {
+        const segX = 80 + i * segWidth;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
+        ctx.fillRect(segX + 4, height - 40, segWidth - 8, 6);
 
-      ctx.fillStyle = '#3b82f6';
-      ctx.fillRect(40, height - 30, (width - 80) * progress, 6);
+        if (i < activeScene) {
+          ctx.fillStyle = '#3b82f6';
+          ctx.fillRect(segX + 4, height - 40, segWidth - 8, 6);
+        } else if (i === activeScene) {
+          const segProgress = ((elapsed % (durationSec / 3)) / (durationSec / 3));
+          ctx.fillStyle = '#3b82f6';
+          ctx.fillRect(segX + 4, height - 40, (segWidth - 8) * segProgress, 6);
+        }
+      }
 
       if (isPlayingCanvas) {
         animFrameRef.current = requestAnimationFrame(render);
@@ -256,7 +276,7 @@ export default function App() {
         cancelAnimationFrame(animFrameRef.current);
       }
     };
-  }, [currentVideo, isPlayingCanvas]);
+  }, [currentVideo, isPlayingCanvas, prompt]);
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -314,7 +334,7 @@ export default function App() {
         setTimeout(() => setSuccessMsg(''), 4000);
       }
     } catch (err) {
-      const enhancedFallback = `${prompt} - [Cinematic 4K, Studio Lighting, Photorealistic details, Smooth camera motion]`;
+      const enhancedFallback = `${prompt} [Director Cut: Cinematic lighting, 4K resolution, dramatic camera angles, professional color grading]`;
       setPrompt(enhancedFallback);
       setSuccessMsg(t.successEnhance);
       setTimeout(() => setSuccessMsg(''), 4000);
@@ -331,20 +351,20 @@ export default function App() {
 
     setIsGenerating(true);
     setGenerationProgress(15);
-    setGenerationStep('Connecting to Gemini AI and compiling storyboard...');
+    setGenerationStep('Gemini AI is writing the cinematic script & scene breakdown...');
 
     try {
       setTimeout(() => {
         setGenerationProgress(50);
-        setGenerationStep('Rendering cinematic AI video frames...');
+        setGenerationStep('Rendering multi-scene storyboard frames & lighting...');
       }, 1500);
 
       setTimeout(() => {
         setGenerationProgress(85);
-        setGenerationStep('Synthesizing visual effects and motion...');
+        setGenerationStep('Applying camera motion and color grading...');
       }, 3000);
 
-      let aiScript = `AI Script for: ${prompt}`;
+      let aiScript = `Scene 1: ${prompt}\nScene 2: Dynamic Action\nScene 3: Cinematic Climax`;
       try {
         const res = await fetch('/api/generate-video', {
           method: 'POST',
@@ -370,8 +390,8 @@ export default function App() {
 
       const newVideo: GeneratedVideo = {
         id: 'vid_' + Math.random().toString(36).substring(2, 9),
-        title: (prompt || 'AI Video').slice(0, 45),
-        prompt: prompt || 'AI Generated Video',
+        title: (prompt || 'Cinematic Scene').slice(0, 45),
+        prompt: prompt || 'AI Cinematic Video',
         aspectRatio: selectedAspectRatio,
         style: selectedStyle,
         motion: selectedMotion,
@@ -403,7 +423,7 @@ export default function App() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const link = document.createElement('a');
-    link.download = 'studio-veo-video.png';
+    link.download = 'studio-veo-cinematic-scene.png';
     link.href = canvas.toDataURL('image/png');
     link.click();
   };
@@ -417,7 +437,7 @@ export default function App() {
       <header className="sticky top-0 z-50 bg-[#121212]/90 backdrop-blur-md border-b border-[#262626]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center space-x-3 rtl:space-x-reverse">
-            <div className="w-8 h-8 rounded bg-blue-600 flex items-center justify-center font-mono font-bold text-white">
+            <div className="w-8 h-8 rounded bg-blue-600 flex items-center justify-center font-mono font-bold text-white shadow-md">
               V
             </div>
             <h1 className="text-base font-bold text-white tracking-wider">
@@ -426,7 +446,8 @@ export default function App() {
           </div>
 
           <div className="flex items-center space-x-3 rtl:space-x-reverse">
-            <span className="text-xs font-semibold text-gray-400 bg-[#1a1a1a] px-3 py-1 rounded border border-[#333]">
+            <span className="text-xs font-semibold text-gray-400 bg-[#1a1a1a] px-3 py-1 rounded border border-[#333] flex items-center gap-1.5">
+              <Clapperboard className="w-3.5 h-3.5 text-blue-500" />
               {t.studioTitle}
             </span>
 
@@ -457,19 +478,21 @@ export default function App() {
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Left Column: Prompt & Uploads & Video Canvas Player (8 cols) */}
+          {/* Left Column: Prompt & Uploads & Multi-Scene Storyboard Player (8 cols) */}
           <div className="lg:col-span-8 space-y-6">
             {/* Prompt Box */}
             <div className="bg-[#121212] border border-[#262626] rounded-lg p-5">
               <div className="flex items-center justify-between mb-3">
-                <label className="text-xs font-semibold text-gray-300">
+                <label className="text-xs font-semibold text-gray-300 flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-blue-500" />
                   {t.promptLabel}
                 </label>
                 <button
                   type="button"
                   onClick={handleEnhancePrompt}
-                  className="text-[11px] bg-[#1a1a1a] hover:bg-[#262626] text-gray-300 px-3 py-1 rounded border border-[#333] transition"
+                  className="text-[11px] bg-[#1a1a1a] hover:bg-[#262626] text-blue-400 px-3 py-1 rounded border border-[#333] transition flex items-center gap-1"
                 >
+                  <Wand2 className="w-3 h-3" />
                   {t.enhanceBtn}
                 </button>
               </div>
@@ -538,7 +561,7 @@ export default function App() {
               )}
             </div>
 
-            {/* Generated Video Canvas Player */}
+            {/* Cinematic Multi-Scene Storyboard Canvas Player */}
             {currentVideo && (
               <div className="bg-[#121212] border border-blue-600/50 rounded-lg p-5 space-y-4 animate-fade-in">
                 <div className="flex items-center justify-between">
@@ -564,8 +587,28 @@ export default function App() {
                   <canvas ref={canvasRef} className="w-full h-full object-contain" />
                 </div>
 
-                <div className="flex items-center justify-between pt-2">
-                  <span className="text-xs text-gray-400 truncate max-w-[280px]">{currentVideo.prompt}</span>
+                {/* Multi-Scene Storyboard Cards Breakdown */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+                  {scenes.map((s, idx) => (
+                    <div 
+                      key={idx} 
+                      className={`p-3 rounded border text-xs transition ${
+                        currentSceneIndex === idx 
+                          ? 'bg-blue-950/40 border-blue-600 text-blue-200 shadow-md' 
+                          : 'bg-[#0a0a0a] border-[#262626] text-gray-400'
+                      }`}
+                    >
+                      <div className="font-bold mb-1 text-[11px] text-gray-200 flex items-center justify-between">
+                        <span>{s.title}</span>
+                        {currentSceneIndex === idx && <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>}
+                      </div>
+                      <p className="text-[10px] text-gray-400 line-clamp-2">{s.desc}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex items-center justify-between pt-3 border-t border-[#262626]">
+                  <span className="text-xs text-gray-400 truncate max-w-[280px]">Script: {currentVideo.aiScript.slice(0, 50)}...</span>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setShowShareModal(true)}
@@ -647,10 +690,10 @@ export default function App() {
                   onChange={(e) => setSelectedMotion(e.target.value)}
                   className="w-full bg-[#0a0a0a] border border-[#262626] rounded p-2.5 text-gray-200 text-xs focus:outline-none focus:border-blue-600"
                 >
-                  <option value="حركة كاميرا سلسة">{t.motionSmooth}</option>
-                  <option value="تقريب درامي">{t.motionZoom}</option>
-                  <option value="دوران 360 درجة">{t.motionOrbit}</option>
-                  <option value="حركة ديناميكية سريعة">{t.motionDynamic}</option>
+                  <option value="حركة بانورامية سلسة">{t.motionSmooth}</option>
+                  <option value="تقريب درامي بطيء">{t.motionZoom}</option>
+                  <option value="دوران سينمائي 360 درجة">{t.motionOrbit}</option>
+                  <option value="حركة أكشن سريعة">{t.motionDynamic}</option>
                 </select>
               </div>
 
@@ -659,7 +702,7 @@ export default function App() {
                 type="button"
                 onClick={handleGenerateVideo}
                 disabled={isGenerating}
-                className="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-3 px-4 rounded text-xs transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                className="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-3 px-4 rounded text-xs transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer shadow-lg shadow-blue-600/20"
               >
                 {isGenerating ? (
                   <>
@@ -668,7 +711,7 @@ export default function App() {
                   </>
                 ) : (
                   <>
-                    <Film className="w-4 h-4" />
+                    <Clapperboard className="w-4 h-4" />
                     <span>{t.generateBtn}</span>
                   </>
                 )}
