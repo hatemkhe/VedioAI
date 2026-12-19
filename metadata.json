@@ -1,0 +1,6 @@
+{
+  "name": "VeoCraft AI Video Studio",
+  "description": "منصة ذكاء اصطناعي احترافية لتوليد الفيديوهات من النصوص والصور والصوت والفيديو بدون حدود",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
